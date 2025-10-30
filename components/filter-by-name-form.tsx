@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Loader2 } from "lucide-react"
 import { VehiclesTable } from "@/components/vehicles-table"
+import {base_vechicle_url} from "@/components/consts"
 
 interface Vehicle {
   id: number
@@ -35,7 +36,7 @@ export function FilterByNameForm() {
     setError(null)
 
     try {
-      const response = await fetch(`https://your-api-endpoint.com/vehicles/filter/name/${encodeURIComponent(prefix)}`)
+      const response = await fetch(`${base_vechicle_url}/vehicles/filter/name/${encodeURIComponent(prefix)}`)
 
       if (!response.ok) {
         throw new Error(`Ошибка: ${response.status}`)

@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Loader2 } from "lucide-react"
+import {base_shop_url} from "@/components/consts"
 
 export function AddWheelsForm() {
   const [vehicleId, setVehicleId] = useState("")
@@ -23,7 +24,7 @@ export function AddWheelsForm() {
     setSuccess(false)
 
     try {
-      const response = await fetch(`https://your-api-endpoint.com/shop/add-wheels/${vehicleId}/${numberOfWheels}`, {
+      const response = await fetch(`${base_shop_url}/add-wheels/${vehicleId}/${numberOfWheels}`, {
         method: "POST",
       })
 

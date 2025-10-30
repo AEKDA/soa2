@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Loader2 } from "lucide-react"
+import {base_vechicle_url} from "@/components/consts"
 
 export function CreateVehicleForm() {
   const [name, setName] = useState("")
@@ -39,7 +40,7 @@ export function CreateVehicleForm() {
         fuelType,
       }
 
-      const response = await fetch("https://your-api-endpoint.com/vehicles", {
+      const response = await fetch(`${base_vechicle_url}/vehicles`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

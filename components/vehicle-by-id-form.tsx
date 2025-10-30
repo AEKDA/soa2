@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Loader2 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import {base_vechicle_url} from "@/components/consts"
 
 interface Vehicle {
   id: number
@@ -48,7 +49,7 @@ export function VehicleByIdForm() {
     setVehicle(null)
 
     try {
-      const response = await fetch(`https://your-api-endpoint.com/vehicles/${id}`)
+      const response = await fetch(`${base_vechicle_url}/vehicles/${id}`)
 
       if (!response.ok) {
         if (response.status === 404) {

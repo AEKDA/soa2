@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Loader2, Trash2 } from "lucide-react"
+import {base_vechicle_url} from "@/components/consts"
 
 export function DeleteVehicleForm() {
   const [id, setId] = useState("")
@@ -22,7 +23,7 @@ export function DeleteVehicleForm() {
     setSuccess(false)
 
     try {
-      const response = await fetch(`https://your-api-endpoint.com/vehicles/${id}`, {
+      const response = await fetch(`${base_vechicle_url}/vehicles/${id}`, {
         method: "DELETE",
       })
 

@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Loader2 } from "lucide-react"
+import {base_shop_url} from "@/components/consts"
 
 interface WheelsData {
   vehicleId: number
@@ -27,7 +28,7 @@ export function GetWheelsCountForm() {
     setWheelsData(null)
 
     try {
-      const response = await fetch(`https://your-api-endpoint.com/shop/get-wheels-count/${vehicleId}`)
+      const response = await fetch(`${base_shop_url}/get-wheels-count/${vehicleId}`)
 
       if (!response.ok) {
         if (response.status === 404) {

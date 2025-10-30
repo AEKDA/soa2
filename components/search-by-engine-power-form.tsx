@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Loader2 } from "lucide-react"
 import { VehiclesTable } from "@/components/vehicles-table"
+import {base_vechicle_url} from "@/components/consts"
 
 interface Vehicle {
   id: number
@@ -36,7 +37,7 @@ export function SearchByEnginePowerForm() {
     setError(null)
 
     try {
-      const response = await fetch(`http://localhost:8080/vehicles/${from}/${to}`)
+      const response = await fetch(`${base_vechicle_url}/vehicles/shop/search/by-engine-power/${from}/${to}`)
 
       if (!response.ok) {
         throw new Error(`Ошибка: ${response.status}`)

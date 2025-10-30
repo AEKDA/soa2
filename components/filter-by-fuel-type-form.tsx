@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Loader2 } from "lucide-react"
 import { VehiclesTable } from "@/components/vehicles-table"
+import {base_vechicle_url} from "@/components/consts"
 
 interface Vehicle {
   id: number
@@ -35,7 +36,7 @@ export function FilterByFuelTypeForm() {
     setError(null)
 
     try {
-      const response = await fetch(`https://your-api-endpoint.com/vehicles/filter/fuel-type/${fuelType}`)
+      const response = await fetch(`${base_vechicle_url}/vehicles/filter/fuel-type/${fuelType}`)
 
       if (!response.ok) {
         throw new Error(`Ошибка: ${response.status}`)

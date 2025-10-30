@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Loader2 } from "lucide-react"
 import { VehiclesTable } from "@/components/vehicles-table"
-import {base_url} from "@/components/consts"
+import {base_vechicle_url} from "@/components/consts"
 
 
 interface Vehicle {
@@ -47,7 +47,7 @@ export function VehiclesForm() {
       if (sort) params.append("sort", sort)
 
       // Замените на ваш реальный API endpoint
-      const apiUrl = `${base_url}/vihicle-service/vehicles?${params.toString()}`
+      const apiUrl = `${base_vechicle_url}/vehicles?${params.toString()}`
 
       const response = await fetch(apiUrl)
 

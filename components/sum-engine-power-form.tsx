@@ -6,6 +6,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Loader2 } from "lucide-react"
+import {base_vechicle_url} from "@/components/consts"
 
 export function SumEnginePowerForm() {
   const [loading, setLoading] = useState(false)
@@ -19,7 +20,7 @@ export function SumEnginePowerForm() {
     setSum(null)
 
     try {
-      const response = await fetch("https://your-api-endpoint.com/vehicles/sum-engine-power")
+      const response = await fetch(`${base_vechicle_url}/vehicles/sum-engine-power`)
 
       if (!response.ok) {
         throw new Error(`Ошибка: ${response.status}`)
